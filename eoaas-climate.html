@@ -1,0 +1,253 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Climate Studies - EOaaS</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        body { font-family: 'Inter', sans-serif; }
+        .gradient-bg { background: linear-gradient(135deg, #f8fafc 0%, #ffffff 50%, #f1f5f9 100%); }
+        #climateMap {
+            width: 100%;
+            height: 400px;
+            background: linear-gradient(135deg, #0c4a6e 0%, #0284c7 50%, #38bdf8 100%);
+            position: relative;
+            border-radius: 1rem;
+            overflow: hidden;
+        }
+        .station-marker {
+            position: absolute;
+            width: 12px;
+            height: 12px;
+            background: #22c55e;
+            border-radius: 50%;
+            border: 2px solid white;
+            animation: blink 2s infinite;
+        }
+        @keyframes blink {
+            0%, 50% { opacity: 1; }
+            51%, 100% { opacity: 0.3; }
+        }
+    </style>
+</head>
+<body class="gradient-bg">
+    <header class="bg-white/80 backdrop-blur-md border-b border-slate-200/60 sticky top-0 z-50">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex justify-between items-center py-4">
+                <div class="flex items-center">
+                    <div class="p-2 bg-slate-900 rounded-xl mr-3">
+                        <svg class="h-6 w-6 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 9l3 3-3 3m5 0h3M5 20h14a2 2 0 002-2V6a2 2 0 00-2-2H5a2 2 0 00-2 2v12a2 2 0 002 2z"></path>
+                        </svg>
+                    </div>
+                    <h1 class="text-2xl font-bold text-slate-900">EOaaS Climate Studies</h1>
+                </div>
+                <nav class="flex space-x-4">
+                    <a href="eoaas-research.html" class="bg-white text-slate-700 px-6 py-3 rounded-xl font-medium hover:bg-slate-50 transition-all duration-200 shadow-sm hover:shadow-md border border-slate-200">Back</a>
+                </nav>
+            </div>
+        </div>
+    </header>
+
+    <section class="pt-20 pb-32">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center mb-16">
+                <h1 class="text-4xl font-bold text-slate-900 mb-4">Climate Studies</h1>
+                <p class="text-lg text-slate-600">Long-term climate monitoring and environmental research</p>
+            </div>
+
+            <!-- Key Metrics -->
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-8 mb-16">
+                <div class="bg-white rounded-2xl shadow-sm border border-slate-100 p-8 text-center">
+                    <div class="w-16 h-16 bg-blue-100 rounded-2xl flex items-center justify-center mx-auto mb-4">
+                        <svg class="h-8 w-8 text-blue-600" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 19v-6a2 2 0 00-2-2H5a2 2 0 00-2 2v6a2 2 0 002 2h2a2 2 0 002-2zm0 0V9a2 2 0 012-2h2a2 2 0 012 2v10m-6 0a2 2 0 002 2h2a2 2 0 002-2m0 0V5a2 2 0 012-2h2a2 2 0 012 2v14a2 2 0 01-2 2h-2a2 2 0 01-2-2z"></path>
+                        </svg>
+                    </div>
+                    <h3 class="text-2xl font-bold text-slate-900 mb-2">50M+</h3>
+                    <p class="text-slate-600">Daily Data Points</p>
+                </div>
+                
+                <div class="bg-white rounded-2xl shadow-sm border border-slate-100 p-8 text-center">
+                    <div class="w-16 h-16 bg-red-100 rounded-2xl flex items-center justify-center mx-auto mb-4">
+                        <svg class="h-8 w-8 text-red-600" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 19V6l12-3v13M9 19c0 1.105-1.343 2-3 2s-3-.895-3-2 1.343-2 3-2 3 .895 3 2zm12-3c0 1.105-1.343 2-3 2s-3-.895-3-2 1.343-2 3-2 3 .895 3 2zM9 10l12-3"></path>
+                        </svg>
+                    </div>
+                    <h3 class="text-2xl font-bold text-slate-900 mb-2">±0.1°C</h3>
+                    <p class="text-slate-600">Temperature Accuracy</p>
+                </div>
+                
+                <div class="bg-white rounded-2xl shadow-sm border border-slate-100 p-8 text-center">
+                    <div class="w-16 h-16 bg-green-100 rounded-2xl flex items-center justify-center mx-auto mb-4">
+                        <svg class="h-8 w-8 text-green-600" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z"></path>
+                        </svg>
+                    </div>
+                    <h3 class="text-2xl font-bold text-slate-900 mb-2">40+</h3>
+                    <p class="text-slate-600">Years Historical Data</p>
+                </div>
+            </div>
+
+            <!-- Global Climate Stations Map -->
+            <div class="bg-white rounded-2xl shadow-sm border border-slate-100 p-8 mb-16">
+                <h3 class="text-xl font-bold text-slate-900 mb-6">Global Climate Monitoring Stations</h3>
+                <div id="climateMap">
+                    <div class="station-marker" style="top: 20%; left: 15%;"></div>
+                    <div class="station-marker" style="top: 30%; left: 35%;"></div>
+                    <div class="station-marker" style="top: 15%; left: 60%;"></div>
+                    <div class="station-marker" style="top: 45%; left: 25%;"></div>
+                    <div class="station-marker" style="top: 35%; left: 75%;"></div>
+                    <div class="station-marker" style="top: 60%; left: 40%;"></div>
+                    <div class="station-marker" style="top: 25%; left: 85%;"></div>
+                    <div class="station-marker" style="top: 70%; left: 20%;"></div>
+                    <div class="station-marker" style="top: 55%; left: 80%;"></div>
+                    <div class="station-marker" style="top: 75%; left: 60%;"></div>
+                    
+                    <div class="absolute bottom-4 left-4 bg-white/90 rounded-lg p-3">
+                        <div class="flex items-center space-x-4 text-sm">
+                            <div class="flex items-center">
+                                <div class="w-3 h-3 bg-green-500 rounded-full mr-2"></div>
+                                <span>Active Stations</span>
+                            </div>
+                            <div class="text-slate-600">Real-time monitoring</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Statistical Reports -->
+            <div class="grid grid-cols-1 lg:grid-cols-2 gap-8 mb-16">
+                <div class="bg-white rounded-2xl shadow-sm border border-slate-100 p-8">
+                    <h3 class="text-xl font-bold text-slate-900 mb-6">Global Temperature Trends</h3>
+                    <div style="height: 300px;"><canvas id="tempChart"></canvas></div>
+                </div>
+
+                <div class="bg-white rounded-2xl shadow-sm border border-slate-100 p-8">
+                    <h3 class="text-xl font-bold text-slate-900 mb-6">CO₂ Concentration Levels</h3>
+                    <div style="height: 300px;"><canvas id="co2Chart"></canvas></div>
+                </div>
+
+                <div class="bg-white rounded-2xl shadow-sm border border-slate-100 p-8">
+                    <h3 class="text-xl font-bold text-slate-900 mb-6">Sea Level Changes</h3>
+                    <div style="height: 300px;"><canvas id="seaChart"></canvas></div>
+                </div>
+
+                <div class="bg-white rounded-2xl shadow-sm border border-slate-100 p-8">
+                    <h3 class="text-xl font-bold text-slate-900 mb-6">Arctic Ice Coverage</h3>
+                    <div style="height: 300px;"><canvas id="iceChart"></canvas></div>
+                </div>
+            </div>
+
+            <!-- Detailed Statistics -->
+            <div class="bg-white rounded-2xl shadow-sm border border-slate-100 p-8 mb-16">
+                <h3 class="text-2xl font-bold text-slate-900 mb-8 text-center">2024 Climate Report</h3>
+                <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-8">
+                    <div class="text-center">
+                        <h4 class="text-lg font-semibold text-slate-900 mb-2">Global Temperature</h4>
+                        <p class="text-3xl font-bold text-red-600">+1.2°C</p>
+                        <p class="text-sm text-slate-500">Above pre-industrial</p>
+                    </div>
+                    <div class="text-center">
+                        <h4 class="text-lg font-semibold text-slate-900 mb-2">CO₂ Levels</h4>
+                        <p class="text-3xl font-bold text-orange-600">421.3 ppm</p>
+                        <p class="text-sm text-slate-500">Atmospheric concentration</p>
+                    </div>
+                    <div class="text-center">
+                        <h4 class="text-lg font-semibold text-slate-900 mb-2">Sea Level Rise</h4>
+                        <p class="text-3xl font-bold text-blue-600">+3.4mm</p>
+                        <p class="text-sm text-slate-500">Annual rate</p>
+                    </div>
+                    <div class="text-center">
+                        <h4 class="text-lg font-semibold text-slate-900 mb-2">Research Papers</h4>
+                        <p class="text-3xl font-bold text-green-600">2,847</p>
+                        <p class="text-sm text-slate-500">Published in 2024</p>
+                    </div>
+                </div>
+            </div>
+
+            <div class="text-center">
+                <a href="eoaas-research.html" class="bg-slate-900 text-white px-8 py-4 rounded-xl font-medium hover:bg-slate-800 transition-all duration-200 shadow-sm hover:shadow-md inline-flex items-center">
+                    <svg class="mr-2 h-5 w-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 19l-7-7 7-7"></path>
+                    </svg>
+                    Back to Research Solutions
+                </a>
+            </div>
+        </div>
+    </section>
+
+    <script>
+        // Temperature Trends Chart
+        const tempCtx = document.getElementById('tempChart').getContext('2d');
+        new Chart(tempCtx, {
+            type: 'line',
+            data: {
+                labels: ['1980', '1990', '2000', '2010', '2020', '2024'],
+                datasets: [{
+                    label: 'Temperature Anomaly (°C)',
+                    data: [0.2, 0.4, 0.6, 0.8, 1.1, 1.2],
+                    borderColor: '#ef4444',
+                    backgroundColor: 'rgba(239, 68, 68, 0.1)',
+                    fill: true
+                }]
+            },
+            options: { responsive: true, maintainAspectRatio: true }
+        });
+
+        // CO2 Levels Chart
+        const co2Ctx = document.getElementById('co2Chart').getContext('2d');
+        new Chart(co2Ctx, {
+            type: 'line',
+            data: {
+                labels: ['2000', '2005', '2010', '2015', '2020', '2024'],
+                datasets: [{
+                    label: 'CO₂ (ppm)',
+                    data: [370, 380, 390, 400, 415, 421.3],
+                    borderColor: '#f97316',
+                    backgroundColor: 'rgba(249, 115, 22, 0.1)',
+                    fill: true
+                }]
+            },
+            options: { responsive: true, maintainAspectRatio: true }
+        });
+
+        // Sea Level Chart
+        const seaCtx = document.getElementById('seaChart').getContext('2d');
+        new Chart(seaCtx, {
+            type: 'line',
+            data: {
+                labels: ['1990', '1995', '2000', '2005', '2010', '2015', '2020', '2024'],
+                datasets: [{
+                    label: 'Sea Level Rise (mm)',
+                    data: [0, 15, 32, 48, 65, 82, 98, 115],
+                    borderColor: '#3b82f6',
+                    backgroundColor: 'rgba(59, 130, 246, 0.1)',
+                    fill: true
+                }]
+            },
+            options: { responsive: true, maintainAspectRatio: true }
+        });
+
+        // Arctic Ice Chart
+        const iceCtx = document.getElementById('iceChart').getContext('2d');
+        new Chart(iceCtx, {
+            type: 'line',
+            data: {
+                labels: ['2000', '2005', '2010', '2015', '2020', '2024'],
+                datasets: [{
+                    label: 'Ice Coverage (million km²)',
+                    data: [6.8, 6.2, 5.9, 5.4, 4.9, 4.6],
+                    borderColor: '#06b6d4',
+                    backgroundColor: 'rgba(6, 182, 212, 0.1)',
+                    fill: true
+                }]
+            },
+            options: { responsive: true, maintainAspectRatio: true }
+        });
+    </script>
+</body>
+</html>

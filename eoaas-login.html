@@ -1,0 +1,232 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Login - EOaaS</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        body { font-family: 'Inter', sans-serif; }
+        .gradient-bg { background: linear-gradient(135deg, #f8fafc 0%, #ffffff 50%, #f1f5f9 100%); }
+    </style>
+</head>
+<body class="gradient-bg min-h-screen flex items-center justify-center">
+    <div class="max-w-md w-full mx-4">
+        <div class="bg-white rounded-2xl shadow-sm border border-slate-100 p-8">
+            <div class="text-center mb-8">
+                <div class="w-16 h-16 bg-slate-900 rounded-2xl flex items-center justify-center mx-auto mb-4">
+                    <svg class="h-8 w-8 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 9l3 3-3 3m5 0h3M5 20h14a2 2 0 002-2V6a2 2 0 00-2-2H5a2 2 0 00-2 2v12a2 2 0 002 2z"></path>
+                    </svg>
+                </div>
+                <h2 class="text-2xl font-bold text-slate-900">Welcome back</h2>
+                <p class="mt-2 text-slate-600">
+                    Don't have an account? 
+                    <a href="#register" class="text-blue-600 hover:text-blue-500 font-medium">Sign up</a>
+                </p>
+            </div>
+            
+            <form class="space-y-6" onsubmit="handleLogin(event)">
+                <div class="space-y-4">
+                    <div>
+                        <label for="email" class="block text-sm font-medium text-slate-700 mb-2">
+                            Email address
+                        </label>
+                        <input
+                            id="email"
+                            name="email"
+                            type="email"
+                            required
+                            placeholder="Enter your email"
+                            class="w-full px-4 py-3 rounded-xl border border-slate-200 focus:border-blue-500 focus:ring-blue-500 focus:ring-2 focus:ring-opacity-20 transition-all duration-200"
+                        />
+                    </div>
+                    
+                    <div>
+                        <label for="password" class="block text-sm font-medium text-slate-700 mb-2">
+                            Password
+                        </label>
+                        <input
+                            id="password"
+                            name="password"
+                            type="password"
+                            required
+                            placeholder="Enter your password"
+                            class="w-full px-4 py-3 rounded-xl border border-slate-200 focus:border-blue-500 focus:ring-blue-500 focus:ring-2 focus:ring-opacity-20 transition-all duration-200"
+                        />
+                    </div>
+                </div>
+
+                <button
+                    type="submit"
+                    class="w-full bg-slate-900 text-white px-6 py-3 rounded-xl font-medium hover:bg-slate-800 transition-all duration-200 shadow-sm hover:shadow-md"
+                >
+                    Sign in
+                </button>
+            </form>
+
+            <div class="mt-6 text-center">
+                <a href="eoaas-home.html" class="text-sm text-slate-600 hover:text-slate-900">
+                    ← Back to home
+                </a>
+            </div>
+        </div>
+
+        <!-- Registration Form (Hidden by default) -->
+        <div id="register-form" class="bg-white rounded-2xl shadow-sm border border-slate-100 p-8 mt-8 hidden">
+            <div class="text-center mb-8">
+                <div class="w-16 h-16 bg-slate-900 rounded-2xl flex items-center justify-center mx-auto mb-4">
+                    <svg class="h-8 w-8 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 9l3 3-3 3m5 0h3M5 20h14a2 2 0 002-2V6a2 2 0 00-2-2H5a2 2 0 00-2 2v12a2 2 0 002 2z"></path>
+                    </svg>
+                </div>
+                <h2 class="text-2xl font-bold text-slate-900">Create your account</h2>
+                <p class="mt-2 text-slate-600">
+                    Already have an account? 
+                    <a href="#login" class="text-blue-600 hover:text-blue-500 font-medium" onclick="showLogin()">Sign in</a>
+                </p>
+            </div>
+            
+            <form class="space-y-6" onsubmit="handleRegister(event)">
+                <div class="space-y-4">
+                    <div class="grid grid-cols-2 gap-4">
+                        <div>
+                            <label for="first_name" class="block text-sm font-medium text-slate-700 mb-2">
+                                First Name
+                            </label>
+                            <input
+                                id="first_name"
+                                name="first_name"
+                                type="text"
+                                required
+                                class="w-full px-4 py-3 rounded-xl border border-slate-200 focus:border-blue-500 focus:ring-blue-500 focus:ring-2 focus:ring-opacity-20 transition-all duration-200"
+                            />
+                        </div>
+                        
+                        <div>
+                            <label for="last_name" class="block text-sm font-medium text-slate-700 mb-2">
+                                Last Name
+                            </label>
+                            <input
+                                id="last_name"
+                                name="last_name"
+                                type="text"
+                                required
+                                class="w-full px-4 py-3 rounded-xl border border-slate-200 focus:border-blue-500 focus:ring-blue-500 focus:ring-2 focus:ring-opacity-20 transition-all duration-200"
+                            />
+                        </div>
+                    </div>
+                    
+                    <div>
+                        <label for="reg_email" class="block text-sm font-medium text-slate-700 mb-2">
+                            Email address
+                        </label>
+                        <input
+                            id="reg_email"
+                            name="email"
+                            type="email"
+                            required
+                            class="w-full px-4 py-3 rounded-xl border border-slate-200 focus:border-blue-500 focus:ring-blue-500 focus:ring-2 focus:ring-opacity-20 transition-all duration-200"
+                        />
+                    </div>
+                    
+                    <div>
+                        <label for="reg_password" class="block text-sm font-medium text-slate-700 mb-2">
+                            Password
+                        </label>
+                        <input
+                            id="reg_password"
+                            name="password"
+                            type="password"
+                            required
+                            class="w-full px-4 py-3 rounded-xl border border-slate-200 focus:border-blue-500 focus:ring-blue-500 focus:ring-2 focus:ring-opacity-20 transition-all duration-200"
+                        />
+                    </div>
+                    
+                    <div>
+                        <label for="role" class="block text-sm font-medium text-slate-700 mb-2">
+                            Account Type
+                        </label>
+                        <select
+                            id="role"
+                            name="role"
+                            class="w-full px-4 py-3 rounded-xl border border-slate-200 focus:border-blue-500 focus:ring-blue-500 focus:ring-2 focus:ring-opacity-20 transition-all duration-200"
+                        >
+                            <option value="consumer">Consumer</option>
+                            <option value="research">Research</option>
+                            <option value="enterprise">Enterprise</option>
+                            <option value="government">Government</option>
+                        </select>
+                    </div>
+                    
+                    <div>
+                        <label for="organization" class="block text-sm font-medium text-slate-700 mb-2">
+                            Organization (Optional)
+                        </label>
+                        <input
+                            id="organization"
+                            name="organization"
+                            type="text"
+                            class="w-full px-4 py-3 rounded-xl border border-slate-200 focus:border-blue-500 focus:ring-blue-500 focus:ring-2 focus:ring-opacity-20 transition-all duration-200"
+                        />
+                    </div>
+                </div>
+
+                <button
+                    type="submit"
+                    class="w-full bg-slate-900 text-white px-6 py-3 rounded-xl font-medium hover:bg-slate-800 transition-all duration-200 shadow-sm hover:shadow-md"
+                >
+                    Create account
+                </button>
+            </form>
+        </div>
+    </div>
+
+    <script>
+        function handleLogin(event) {
+            event.preventDefault();
+            const email = document.getElementById('email').value;
+            const password = document.getElementById('password').value;
+            
+            // Mock login - in real app, this would call your API
+            if (email && password) {
+                alert('Login successful! Redirecting to dashboard...');
+                // In real app: window.location.href = 'dashboard.html';
+            } else {
+                alert('Please fill in all fields');
+            }
+        }
+
+        function handleRegister(event) {
+            event.preventDefault();
+            const formData = new FormData(event.target);
+            const data = Object.fromEntries(formData);
+            
+            // Mock registration - in real app, this would call your API
+            if (data.first_name && data.last_name && data.email && data.password) {
+                alert('Registration successful! Redirecting to dashboard...');
+                // In real app: window.location.href = 'dashboard.html';
+            } else {
+                alert('Please fill in all required fields');
+            }
+        }
+
+        function showRegister() {
+            document.querySelector('.max-w-md > .bg-white').classList.add('hidden');
+            document.getElementById('register-form').classList.remove('hidden');
+        }
+
+        function showLogin() {
+            document.querySelector('.max-w-md > .bg-white').classList.remove('hidden');
+            document.getElementById('register-form').classList.add('hidden');
+        }
+
+        // Handle register link click
+        document.querySelector('a[href="#register"]').addEventListener('click', function(e) {
+            e.preventDefault();
+            showRegister();
+        });
+    </script>
+</body>
+</html>

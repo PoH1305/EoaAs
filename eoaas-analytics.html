@@ -1,0 +1,365 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AI Analytics - EOaaS</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        body { font-family: 'Inter', sans-serif; }
+        .gradient-bg { background: linear-gradient(135deg, #f8fafc 0%, #ffffff 50%, #f1f5f9 100%); }
+    </style>
+</head>
+<body class="gradient-bg">
+    <!-- Header -->
+    <header class="bg-white/80 backdrop-blur-md border-b border-slate-200/60 sticky top-0 z-50">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex justify-between items-center py-4">
+                <div class="flex items-center">
+                    <div class="p-2 bg-slate-900 rounded-xl mr-3">
+                        <svg class="h-6 w-6 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 9l3 3-3 3m5 0h3M5 20h14a2 2 0 002-2V6a2 2 0 00-2-2H5a2 2 0 00-2 2v12a2 2 0 002 2z"></path>
+                        </svg>
+                    </div>
+                    <h1 class="text-2xl font-bold text-slate-900">EOaaS</h1>
+                </div>
+                <nav class="flex space-x-4">
+                    <a href="eoaas-home.html" class="bg-white text-slate-700 px-6 py-3 rounded-xl font-medium hover:bg-slate-50 transition-all duration-200 shadow-sm hover:shadow-md border border-slate-200">Home</a>
+                    <a href="eoaas-login.html" class="bg-slate-900 text-white px-6 py-3 rounded-xl font-medium hover:bg-slate-800 transition-all duration-200 shadow-sm hover:shadow-md">Login</a>
+                </nav>
+            </div>
+        </div>
+    </header>
+
+    <!-- Analytics Dashboard -->
+    <section class="pt-20 pb-32">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center mb-16">
+                <h1 class="text-4xl font-bold text-slate-900 mb-4">AI Analytics Dashboard</h1>
+                <p class="text-lg text-slate-600">Real-time insights from satellite data analysis</p>
+            </div>
+
+            <!-- AI Analysis -->
+            <div class="mb-16">
+                <div class="text-center mb-8">
+                    <div class="w-16 h-16 bg-green-100 rounded-2xl flex items-center justify-center mx-auto mb-4">
+                        <svg class="h-8 w-8 text-green-600" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 9a2 2 0 012-2h.93a2 2 0 001.664-.89l.812-1.22A2 2 0 0110.07 4h3.86a2 2 0 011.664.89l.812 1.22A2 2 0 0018.07 7H19a2 2 0 012 2v9a2 2 0 01-2 2H5a2 2 0 01-2-2V9z"></path>
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 13a3 3 0 11-6 0 3 3 0 016 0z"></path>
+                        </svg>
+                    </div>
+                    <h3 class="text-2xl font-bold text-slate-900 mb-2">AI Analysis</h3>
+                    <p class="text-slate-600">Upload an image for AI-powered analysis</p>
+                    
+                    <!-- Analysis Type Selector -->
+                    <div class="flex justify-center space-x-4 mt-4">
+                        <button onclick="setAnalysisType('crop')" id="cropBtn" class="px-4 py-2 bg-green-600 text-white rounded-lg font-medium">Crop Health</button>
+                        <button onclick="setAnalysisType('forest')" id="forestBtn" class="px-4 py-2 bg-slate-300 text-slate-700 rounded-lg font-medium">Forest Analysis</button>
+                    </div>
+                </div>
+                
+                <div class="grid grid-cols-1 lg:grid-cols-2 gap-8">
+                    <!-- Input Section -->
+                    <div class="bg-white rounded-2xl shadow-sm border border-slate-100 p-8">
+                        <h4 class="text-xl font-bold text-slate-900 mb-6 text-center">Input</h4>
+                        <div class="border-2 border-dashed border-slate-300 rounded-xl p-8 text-center hover:border-green-400 transition-colors cursor-pointer" onclick="document.getElementById('cropImage').click()">
+                            <svg class="h-12 w-12 text-slate-400 mx-auto mb-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M7 16a4 4 0 01-.88-7.903A5 5 0 1115.9 6L16 6a5 5 0 011 9.9M15 13l-3-3m0 0l-3 3m3-3v12"></path>
+                            </svg>
+                            <p class="text-slate-600 mb-2" id="uploadText">Click to upload crop image</p>
+                            <p class="text-sm text-slate-400">Supports JPG, PNG up to 10MB</p>
+                        </div>
+                        <input type="file" id="cropImage" accept="image/*" class="hidden" onchange="analyzeCrop(event)">
+                        <div id="inputImageContainer" class="hidden mt-6">
+                            <img id="inputImage" class="w-full h-64 object-cover rounded-lg border" alt="Input crop image">
+                        </div>
+                    </div>
+                    
+                    <!-- Output Section -->
+                    <div class="bg-white rounded-2xl shadow-sm border border-slate-100 p-8">
+                        <h4 class="text-xl font-bold text-slate-900 mb-6 text-center">Output</h4>
+                        <div id="outputPlaceholder" class="border-2 border-dashed border-slate-300 rounded-xl p-8 text-center h-64 flex items-center justify-center">
+                            <div>
+                                <svg class="h-12 w-12 text-slate-400 mx-auto mb-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 19v-6a2 2 0 00-2-2H5a2 2 0 00-2 2v6a2 2 0 002 2h2a2 2 0 002-2zm0 0V9a2 2 0 012-2h2a2 2 0 012 2v10m-6 0a2 2 0 002 2h2a2 2 0 002-2m0 0V5a2 2 0 012-2h2a2 2 0 012 2v14a2 2 0 01-2 2h-2a2 2 0 01-2-2z"></path>
+                                </svg>
+                                <p class="text-slate-400">AI analysis result will appear here</p>
+                            </div>
+                        </div>
+                        <div id="outputImageContainer" class="hidden">
+                            <img id="outputImage" class="w-full h-48 object-cover rounded-lg border mb-4" alt="AI analysis result">
+                            <div class="bg-slate-50 rounded-lg p-4">
+                                <h5 class="font-semibold text-slate-900 mb-2">Analysis Report</h5>
+                                <p id="analysisDescription" class="text-sm text-slate-600"></p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Statistics Grid -->
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-8 mb-16">
+                <!-- Crop Health -->
+                <div class="bg-white rounded-2xl shadow-sm border border-slate-100 p-8">
+                    <div class="w-16 h-16 bg-green-100 rounded-2xl flex items-center justify-center mb-6">
+                        <svg class="h-8 w-8 text-green-600" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 3v4M3 5h4M6 17v4m-2-2h4m5-16l2.286 6.857L21 12l-5.714 2.143L13 21l-2.286-6.857L5 12l5.714-2.143L13 3z"></path>
+                        </svg>
+                    </div>
+                    <h3 class="text-2xl font-bold text-slate-900 mb-2">Crop Health</h3>
+                    <div class="space-y-4">
+                        <div class="flex justify-between">
+                            <span class="text-slate-600">Healthy Crops</span>
+                            <span class="font-semibold text-green-600">78.5%</span>
+                        </div>
+                        <div class="flex justify-between">
+                            <span class="text-slate-600">At Risk</span>
+                            <span class="font-semibold text-yellow-600">15.2%</span>
+                        </div>
+                        <div class="flex justify-between">
+                            <span class="text-slate-600">Critical</span>
+                            <span class="font-semibold text-red-600">6.3%</span>
+                        </div>
+                        <div class="pt-4 border-t">
+                            <p class="text-sm text-slate-500">Monitored Areas: 2.4M hectares</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Disaster Detection -->
+                <div class="bg-white rounded-2xl shadow-sm border border-slate-100 p-8">
+                    <div class="w-16 h-16 bg-red-100 rounded-2xl flex items-center justify-center mb-6">
+                        <svg class="h-8 w-8 text-red-600" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 9v2m0 4h.01m-6.938 4h13.856c1.54 0 2.502-1.667 1.732-2.5L13.732 4c-.77-.833-1.964-.833-2.732 0L3.732 16.5c-.77.833.192 2.5 1.732 2.5z"></path>
+                        </svg>
+                    </div>
+                    <h3 class="text-2xl font-bold text-slate-900 mb-2">Disaster Detection</h3>
+                    <div class="space-y-4">
+                        <div class="flex justify-between">
+                            <span class="text-slate-600">Active Wildfires</span>
+                            <span class="font-semibold text-red-600">23</span>
+                        </div>
+                        <div class="flex justify-between">
+                            <span class="text-slate-600">Flood Zones</span>
+                            <span class="font-semibold text-blue-600">7</span>
+                        </div>
+                        <div class="flex justify-between">
+                            <span class="text-slate-600">Storm Systems</span>
+                            <span class="font-semibold text-purple-600">12</span>
+                        </div>
+                        <div class="pt-4 border-t">
+                            <p class="text-sm text-slate-500">Last Updated: 15 min ago</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Climate Monitoring -->
+                <div class="bg-white rounded-2xl shadow-sm border border-slate-100 p-8">
+                    <div class="w-16 h-16 bg-blue-100 rounded-2xl flex items-center justify-center mb-6">
+                        <svg class="h-8 w-8 text-blue-600" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 15a4 4 0 004 4h9a5 5 0 10-.1-9.999 5.002 5.002 0 10-9.78 2.096A4.001 4.001 0 003 15z"></path>
+                        </svg>
+                    </div>
+                    <h3 class="text-2xl font-bold text-slate-900 mb-2">Climate Monitoring</h3>
+                    <div class="space-y-4">
+                        <div class="flex justify-between">
+                            <span class="text-slate-600">CO₂ Levels</span>
+                            <span class="font-semibold text-orange-600">421.3 ppm</span>
+                        </div>
+                        <div class="flex justify-between">
+                            <span class="text-slate-600">Temperature Anomaly</span>
+                            <span class="font-semibold text-red-600">+1.2°C</span>
+                        </div>
+                        <div class="flex justify-between">
+                            <span class="text-slate-600">Sea Level Rise</span>
+                            <span class="font-semibold text-blue-600">+3.4mm/yr</span>
+                        </div>
+                        <div class="pt-4 border-t">
+                            <p class="text-sm text-slate-500">Global Average (2024)</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Charts Section -->
+            <div class="grid grid-cols-1 lg:grid-cols-2 gap-8 mb-16">
+                <!-- Crop Health Chart -->
+                <div class="bg-white rounded-2xl shadow-sm border border-slate-100 p-8">
+                    <h3 class="text-xl font-bold text-slate-900 mb-6">Crop Health Distribution</h3>
+                    <div style="height: 300px;"><canvas id="cropChart"></canvas></div>
+                </div>
+
+                <!-- Climate Trends Chart -->
+                <div class="bg-white rounded-2xl shadow-sm border border-slate-100 p-8">
+                    <h3 class="text-xl font-bold text-slate-900 mb-6">Temperature Trends (2024)</h3>
+                    <div style="height: 300px;"><canvas id="climateChart"></canvas></div>
+                </div>
+
+                <!-- Disaster Timeline -->
+                <div class="bg-white rounded-2xl shadow-sm border border-slate-100 p-8">
+                    <h3 class="text-xl font-bold text-slate-900 mb-6">Disaster Events (Last 30 Days)</h3>
+                    <div style="height: 300px;"><canvas id="disasterChart"></canvas></div>
+                </div>
+
+                <!-- CO2 Levels Chart -->
+                <div class="bg-white rounded-2xl shadow-sm border border-slate-100 p-8">
+                    <h3 class="text-xl font-bold text-slate-900 mb-6">CO₂ Concentration Levels</h3>
+                    <div style="height: 300px;"><canvas id="co2Chart"></canvas></div>
+                </div>
+            </div>
+
+            <!-- Back Button -->
+            <div class="text-center">
+                <a href="eoaas-home.html" class="bg-slate-900 text-white px-8 py-4 rounded-xl font-medium hover:bg-slate-800 transition-all duration-200 shadow-sm hover:shadow-md inline-flex items-center">
+                    <svg class="mr-2 h-5 w-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 19l-7-7 7-7"></path>
+                    </svg>
+                    Back to Home
+                </a>
+            </div>
+        </div>
+    </section>
+
+    <script>
+        // Crop Health Pie Chart
+        const cropCtx = document.getElementById('cropChart').getContext('2d');
+        new Chart(cropCtx, {
+            type: 'doughnut',
+            data: {
+                labels: ['Healthy', 'At Risk', 'Critical'],
+                datasets: [{
+                    data: [78.5, 15.2, 6.3],
+                    backgroundColor: ['#10b981', '#f59e0b', '#ef4444']
+                }]
+            },
+            options: { responsive: true, maintainAspectRatio: true }
+        });
+
+        // Climate Temperature Line Chart
+        const climateCtx = document.getElementById('climateChart').getContext('2d');
+        new Chart(climateCtx, {
+            type: 'line',
+            data: {
+                labels: ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'],
+                datasets: [{
+                    label: 'Temperature Anomaly (°C)',
+                    data: [0.8, 1.1, 1.3, 1.5, 1.2, 1.4, 1.6, 1.3, 1.1, 0.9, 1.0, 1.2],
+                    borderColor: '#ef4444',
+                    backgroundColor: 'rgba(239, 68, 68, 0.1)',
+                    fill: true
+                }]
+            },
+            options: { responsive: true, maintainAspectRatio: true }
+        });
+
+        // Disaster Events Bar Chart
+        const disasterCtx = document.getElementById('disasterChart').getContext('2d');
+        new Chart(disasterCtx, {
+            type: 'bar',
+            data: {
+                labels: ['Wildfires', 'Floods', 'Storms', 'Droughts'],
+                datasets: [{
+                    label: 'Active Events',
+                    data: [23, 7, 12, 5],
+                    backgroundColor: ['#ef4444', '#3b82f6', '#8b5cf6', '#f59e0b']
+                }]
+            },
+            options: { responsive: true, maintainAspectRatio: true }
+        });
+
+        // CO2 Levels Line Chart
+        const co2Ctx = document.getElementById('co2Chart').getContext('2d');
+        new Chart(co2Ctx, {
+            type: 'line',
+            data: {
+                labels: ['2020', '2021', '2022', '2023', '2024'],
+                datasets: [{
+                    label: 'CO₂ (ppm)',
+                    data: [414.2, 416.4, 418.5, 420.0, 421.3],
+                    borderColor: '#f97316',
+                    backgroundColor: 'rgba(249, 115, 22, 0.1)',
+                    fill: true
+                }]
+            },
+            options: { responsive: true, maintainAspectRatio: true }
+        });
+
+        let currentAnalysisType = 'crop';
+        
+        function setAnalysisType(type) {
+            currentAnalysisType = type;
+            
+            // Update button styles
+            document.getElementById('cropBtn').className = type === 'crop' ? 
+                'px-4 py-2 bg-green-600 text-white rounded-lg font-medium' : 
+                'px-4 py-2 bg-slate-300 text-slate-700 rounded-lg font-medium';
+            document.getElementById('forestBtn').className = type === 'forest' ? 
+                'px-4 py-2 bg-green-600 text-white rounded-lg font-medium' : 
+                'px-4 py-2 bg-slate-300 text-slate-700 rounded-lg font-medium';
+            
+            // Update upload text
+            document.getElementById('uploadText').textContent = type === 'crop' ? 
+                'Click to upload crop image' : 'Click to upload forest image';
+        }
+        
+        function analyzeCrop(event) {
+            const file = event.target.files[0];
+            if (!file) return;
+            
+            // Display input image
+            const reader = new FileReader();
+            reader.onload = function(e) {
+                document.getElementById('inputImage').src = e.target.result;
+                document.getElementById('inputImageContainer').classList.remove('hidden');
+            };
+            reader.readAsDataURL(file);
+            
+            // Simulate AI analysis with output image based on type
+            setTimeout(() => {
+                let analysisData;
+                
+                if (currentAnalysisType === 'crop') {
+                    analysisData = [
+                        {
+                            image: 'https://via.placeholder.com/400x300/22c55e/ffffff?text=HEALTHY+CROP+DETECTED',
+                            description: 'Analysis shows healthy crop conditions with optimal vegetation index (0.85). No signs of disease or water stress detected. Crop is in excellent condition for current growth stage.'
+                        },
+                        {
+                            image: 'https://via.placeholder.com/400x300/f59e0b/ffffff?text=MODERATE+STRESS+DETECTED',
+                            description: 'Moderate stress indicators detected with vegetation index of 0.62. Signs of mild water stress and potential nutrient deficiency. Recommend increased irrigation and soil testing.'
+                        },
+                        {
+                            image: 'https://via.placeholder.com/400x300/ef4444/ffffff?text=DISEASE+DETECTED',
+                            description: 'Critical condition detected with vegetation index of 0.38. Severe disease symptoms and water stress identified. Immediate intervention required including fungicide treatment and emergency irrigation.'
+                        }
+                    ];
+                } else if (currentAnalysisType === 'forest') {
+                    analysisData = [
+                        {
+                            image: 'https://via.placeholder.com/400x300/22c55e/ffffff?text=HEALTHY+FOREST+DETECTED',
+                            description: 'Forest canopy shows healthy density with 95% coverage. No signs of deforestation or degradation detected. Biodiversity indicators are within normal ranges for this forest type.'
+                        },
+                        {
+                            image: 'https://via.placeholder.com/400x300/f59e0b/ffffff?text=DEFORESTATION+RISK',
+                            description: 'Moderate deforestation risk identified with 15% canopy loss detected. Edge effects and fragmentation patterns suggest ongoing human activity. Monitoring recommended.'
+                        },
+                        {
+                            image: 'https://via.placeholder.com/400x300/ef4444/ffffff?text=SEVERE+DEFORESTATION',
+                            description: 'Severe deforestation detected with 60% canopy loss. Large cleared areas and road networks visible. Immediate conservation action required to prevent further forest degradation.'
+                        }
+                    ];
+                }
+                
+                const randomResult = analysisData[Math.floor(Math.random() * analysisData.length)];
+                document.getElementById('outputImage').src = randomResult.image;
+                document.getElementById('analysisDescription').textContent = randomResult.description;
+                
+                document.getElementById('outputPlaceholder').classList.add('hidden');
+                document.getElementById('outputImageContainer').classList.remove('hidden');
+            }, 2000);
+        }
+    </script>
+</body>
+</html>

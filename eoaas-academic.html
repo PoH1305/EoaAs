@@ -1,0 +1,248 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Academic Research - EOaaS</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        body { font-family: 'Inter', sans-serif; }
+        .gradient-bg { background: linear-gradient(135deg, #f8fafc 0%, #ffffff 50%, #f1f5f9 100%); }
+        #universityMap {
+            width: 100%;
+            height: 400px;
+            background: linear-gradient(135deg, #1e3a8a 0%, #3b82f6 50%, #93c5fd 100%);
+            position: relative;
+            border-radius: 1rem;
+            overflow: hidden;
+        }
+        .university-marker {
+            position: absolute;
+            width: 14px;
+            height: 14px;
+            background: #f59e0b;
+            border-radius: 50%;
+            border: 3px solid white;
+            animation: rotate 4s linear infinite;
+        }
+        @keyframes rotate {
+            from { transform: rotate(0deg); }
+            to { transform: rotate(360deg); }
+        }
+    </style>
+</head>
+<body class="gradient-bg">
+    <header class="bg-white/80 backdrop-blur-md border-b border-slate-200/60 sticky top-0 z-50">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex justify-between items-center py-4">
+                <div class="flex items-center">
+                    <div class="p-2 bg-slate-900 rounded-xl mr-3">
+                        <svg class="h-6 w-6 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 9l3 3-3 3m5 0h3M5 20h14a2 2 0 002-2V6a2 2 0 00-2-2H5a2 2 0 00-2 2v12a2 2 0 002 2z"></path>
+                        </svg>
+                    </div>
+                    <h1 class="text-2xl font-bold text-slate-900">EOaaS Academic Research</h1>
+                </div>
+                <nav class="flex space-x-4">
+                    <a href="eoaas-research.html" class="bg-white text-slate-700 px-6 py-3 rounded-xl font-medium hover:bg-slate-50 transition-all duration-200 shadow-sm hover:shadow-md border border-slate-200">Back</a>
+                </nav>
+            </div>
+        </div>
+    </header>
+
+    <section class="pt-20 pb-32">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center mb-16">
+                <h1 class="text-4xl font-bold text-slate-900 mb-4">Academic Research</h1>
+                <p class="text-lg text-slate-600">Comprehensive data access for academic publications and studies</p>
+            </div>
+
+            <!-- Key Metrics -->
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-8 mb-16">
+                <div class="bg-white rounded-2xl shadow-sm border border-slate-100 p-8 text-center">
+                    <div class="w-16 h-16 bg-green-100 rounded-2xl flex items-center justify-center mx-auto mb-4">
+                        <svg class="h-8 w-8 text-green-600" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z"></path>
+                        </svg>
+                    </div>
+                    <h3 class="text-2xl font-bold text-slate-900 mb-2">12,847</h3>
+                    <p class="text-slate-600">Publications</p>
+                </div>
+                
+                <div class="bg-white rounded-2xl shadow-sm border border-slate-100 p-8 text-center">
+                    <div class="w-16 h-16 bg-blue-100 rounded-2xl flex items-center justify-center mx-auto mb-4">
+                        <svg class="h-8 w-8 text-blue-600" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 4.354a4 4 0 110 5.292M15 21H3v-1a6 6 0 0112 0v1zm0 0h6v-1a6 6 0 00-9-5.197m13.5-9a2.5 2.5 0 11-5 0 2.5 2.5 0 015 0z"></path>
+                        </svg>
+                    </div>
+                    <h3 class="text-2xl font-bold text-slate-900 mb-2">8,500+</h3>
+                    <p class="text-slate-600">Researchers</p>
+                </div>
+                
+                <div class="bg-white rounded-2xl shadow-sm border border-slate-100 p-8 text-center">
+                    <div class="w-16 h-16 bg-purple-100 rounded-2xl flex items-center justify-center mx-auto mb-4">
+                        <svg class="h-8 w-8 text-purple-600" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 7v10c0 2.21 3.582 4 8 4s8-1.79 8-4V7M4 7c0 2.21 3.582 4 8 4s8-1.79 8-4M4 7c0-2.21 3.582-4 8-4s8 1.79 8 4"></path>
+                        </svg>
+                    </div>
+                    <h3 class="text-2xl font-bold text-slate-900 mb-2">2.3TB</h3>
+                    <p class="text-slate-600">Datasets</p>
+                </div>
+            </div>
+
+            <!-- Global Universities Map -->
+            <div class="bg-white rounded-2xl shadow-sm border border-slate-100 p-8 mb-16">
+                <h3 class="text-xl font-bold text-slate-900 mb-6">Global Research Network</h3>
+                <div id="universityMap">
+                    <div class="university-marker" style="top: 25%; left: 20%;"></div>
+                    <div class="university-marker" style="top: 35%; left: 45%;"></div>
+                    <div class="university-marker" style="top: 15%; left: 70%;"></div>
+                    <div class="university-marker" style="top: 55%; left: 25%;"></div>
+                    <div class="university-marker" style="top: 45%; left: 80%;"></div>
+                    <div class="university-marker" style="top: 65%; left: 50%;"></div>
+                    <div class="university-marker" style="top: 30%; left: 85%;"></div>
+                    <div class="university-marker" style="top: 70%; left: 15%;"></div>
+                    <div class="university-marker" style="top: 20%; left: 60%;"></div>
+                    <div class="university-marker" style="top: 60%; left: 75%;"></div>
+                    
+                    <div class="absolute bottom-4 left-4 bg-white/90 rounded-lg p-3">
+                        <div class="flex items-center space-x-4 text-sm">
+                            <div class="flex items-center">
+                                <div class="w-3 h-3 bg-yellow-500 rounded-full mr-2"></div>
+                                <span>Partner Universities</span>
+                            </div>
+                            <div class="text-slate-600">Research collaboration</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Statistical Reports -->
+            <div class="grid grid-cols-1 lg:grid-cols-2 gap-8 mb-16">
+                <div class="bg-white rounded-2xl shadow-sm border border-slate-100 p-8">
+                    <h3 class="text-xl font-bold text-slate-900 mb-6">Research Fields</h3>
+                    <div style="height: 300px;"><canvas id="fieldsChart"></canvas></div>
+                </div>
+
+                <div class="bg-white rounded-2xl shadow-sm border border-slate-100 p-8">
+                    <h3 class="text-xl font-bold text-slate-900 mb-6">Publication Trends</h3>
+                    <div style="height: 300px;"><canvas id="pubChart"></canvas></div>
+                </div>
+
+                <div class="bg-white rounded-2xl shadow-sm border border-slate-100 p-8">
+                    <h3 class="text-xl font-bold text-slate-900 mb-6">Citation Impact</h3>
+                    <div style="height: 300px;"><canvas id="citationChart"></canvas></div>
+                </div>
+
+                <div class="bg-white rounded-2xl shadow-sm border border-slate-100 p-8">
+                    <h3 class="text-xl font-bold text-slate-900 mb-6">Collaboration Network</h3>
+                    <div style="height: 300px;"><canvas id="collabChart"></canvas></div>
+                </div>
+            </div>
+
+            <!-- Detailed Statistics -->
+            <div class="bg-white rounded-2xl shadow-sm border border-slate-100 p-8 mb-16">
+                <h3 class="text-2xl font-bold text-slate-900 mb-8 text-center">2024 Academic Report</h3>
+                <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-8">
+                    <div class="text-center">
+                        <h4 class="text-lg font-semibold text-slate-900 mb-2">Universities</h4>
+                        <p class="text-3xl font-bold text-blue-600">847</p>
+                        <p class="text-sm text-slate-500">Partner institutions</p>
+                    </div>
+                    <div class="text-center">
+                        <h4 class="text-lg font-semibold text-slate-900 mb-2">Citations</h4>
+                        <p class="text-3xl font-bold text-green-600">156,000+</p>
+                        <p class="text-sm text-slate-500">Total citations</p>
+                    </div>
+                    <div class="text-center">
+                        <h4 class="text-lg font-semibold text-slate-900 mb-2">Grants Awarded</h4>
+                        <p class="text-3xl font-bold text-purple-600">$247M</p>
+                        <p class="text-sm text-slate-500">Research funding</p>
+                    </div>
+                    <div class="text-center">
+                        <h4 class="text-lg font-semibold text-slate-900 mb-2">PhD Students</h4>
+                        <p class="text-3xl font-bold text-orange-600">3,247</p>
+                        <p class="text-sm text-slate-500">Supported researchers</p>
+                    </div>
+                </div>
+            </div>
+
+            <div class="text-center">
+                <a href="eoaas-research.html" class="bg-slate-900 text-white px-8 py-4 rounded-xl font-medium hover:bg-slate-800 transition-all duration-200 shadow-sm hover:shadow-md inline-flex items-center">
+                    <svg class="mr-2 h-5 w-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 19l-7-7 7-7"></path>
+                    </svg>
+                    Back to Research Solutions
+                </a>
+            </div>
+        </div>
+    </section>
+
+    <script>
+        // Research Fields Chart
+        const fieldsCtx = document.getElementById('fieldsChart').getContext('2d');
+        new Chart(fieldsCtx, {
+            type: 'doughnut',
+            data: {
+                labels: ['Climate Science', 'Environmental Studies', 'Geography', 'Oceanography', 'Atmospheric Science'],
+                datasets: [{
+                    data: [32, 24, 18, 15, 11],
+                    backgroundColor: ['#3b82f6', '#10b981', '#f59e0b', '#ef4444', '#8b5cf6']
+                }]
+            },
+            options: { responsive: true, maintainAspectRatio: true }
+        });
+
+        // Publication Trends Chart
+        const pubCtx = document.getElementById('pubChart').getContext('2d');
+        new Chart(pubCtx, {
+            type: 'line',
+            data: {
+                labels: ['2020', '2021', '2022', '2023', '2024'],
+                datasets: [{
+                    label: 'Publications',
+                    data: [8947, 10234, 11567, 12156, 12847],
+                    borderColor: '#10b981',
+                    backgroundColor: 'rgba(16, 185, 129, 0.1)',
+                    fill: true
+                }]
+            },
+            options: { responsive: true, maintainAspectRatio: true }
+        });
+
+        // Citation Impact Chart
+        const citationCtx = document.getElementById('citationChart').getContext('2d');
+        new Chart(citationCtx, {
+            type: 'bar',
+            data: {
+                labels: ['High Impact', 'Medium Impact', 'Standard', 'Emerging'],
+                datasets: [{
+                    label: 'Citations',
+                    data: [45000, 67000, 32000, 12000],
+                    backgroundColor: ['#ef4444', '#f59e0b', '#3b82f6', '#10b981']
+                }]
+            },
+            options: { responsive: true, maintainAspectRatio: true }
+        });
+
+        // Collaboration Network Chart
+        const collabCtx = document.getElementById('collabChart').getContext('2d');
+        new Chart(collabCtx, {
+            type: 'line',
+            data: {
+                labels: ['Q1', 'Q2', 'Q3', 'Q4'],
+                datasets: [{
+                    label: 'Active Collaborations',
+                    data: [2156, 2347, 2489, 2634],
+                    borderColor: '#8b5cf6',
+                    backgroundColor: 'rgba(139, 92, 246, 0.1)',
+                    fill: true
+                }]
+            },
+            options: { responsive: true, maintainAspectRatio: true }
+        });
+    </script>
+</body>
+</html>

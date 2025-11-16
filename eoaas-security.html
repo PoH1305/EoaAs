@@ -1,0 +1,200 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>National Security - EOaaS</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        body { font-family: 'Inter', sans-serif; }
+        .gradient-bg { background: linear-gradient(135deg, #f8fafc 0%, #ffffff 50%, #f1f5f9 100%); }
+    </style>
+</head>
+<body class="gradient-bg">
+    <header class="bg-white/80 backdrop-blur-md border-b border-slate-200/60 sticky top-0 z-50">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex justify-between items-center py-4">
+                <div class="flex items-center">
+                    <div class="p-2 bg-slate-900 rounded-xl mr-3">
+                        <svg class="h-6 w-6 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 9l3 3-3 3m5 0h3M5 20h14a2 2 0 002-2V6a2 2 0 00-2-2H5a2 2 0 00-2 2v12a2 2 0 002 2z"></path>
+                        </svg>
+                    </div>
+                    <h1 class="text-2xl font-bold text-slate-900">EOaaS National Security</h1>
+                </div>
+                <nav class="flex space-x-4">
+                    <a href="eoaas-government.html" class="bg-white text-slate-700 px-6 py-3 rounded-xl font-medium hover:bg-slate-50 transition-all duration-200 shadow-sm hover:shadow-md border border-slate-200">Back</a>
+                </nav>
+            </div>
+        </div>
+    </header>
+
+    <section class="pt-20 pb-32">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center mb-16">
+                <h1 class="text-4xl font-bold text-slate-900 mb-4">National Security System</h1>
+                <p class="text-lg text-slate-600">Border monitoring, infrastructure protection, and threat assessment</p>
+            </div>
+
+            <!-- Key Metrics -->
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-8 mb-16">
+                <div class="bg-white rounded-2xl shadow-sm border border-slate-100 p-8 text-center">
+                    <div class="w-16 h-16 bg-blue-100 rounded-2xl flex items-center justify-center mx-auto mb-4">
+                        <svg class="h-8 w-8 text-blue-600" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3.055 11H5a2 2 0 012 2v1a2 2 0 002 2 2 2 0 012 2v2.945M8 3.935V5.5A2.5 2.5 0 0010.5 8h.5a2 2 0 012 2 2 2 0 104 0 2 2 0 012-2h1.064M15 20.488V18a2 2 0 012-2h3.064M21 12a9 9 0 11-18 0 9 9 0 0118 0z"></path>
+                        </svg>
+                    </div>
+                    <h3 class="text-2xl font-bold text-slate-900 mb-2">2.1M km²</h3>
+                    <p class="text-slate-600">Monitored Areas</p>
+                </div>
+                
+                <div class="bg-white rounded-2xl shadow-sm border border-slate-100 p-8 text-center">
+                    <div class="w-16 h-16 bg-green-100 rounded-2xl flex items-center justify-center mx-auto mb-4">
+                        <svg class="h-8 w-8 text-green-600" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z"></path>
+                        </svg>
+                    </div>
+                    <h3 class="text-2xl font-bold text-slate-900 mb-2">97.8%</h3>
+                    <p class="text-slate-600">Detection Rate</p>
+                </div>
+                
+                <div class="bg-white rounded-2xl shadow-sm border border-slate-100 p-8 text-center">
+                    <div class="w-16 h-16 bg-red-100 rounded-2xl flex items-center justify-center mx-auto mb-4">
+                        <svg class="h-8 w-8 text-red-600" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 9v2m0 4h.01m-6.938 4h13.856c1.54 0 2.502-1.667 1.732-2.5L13.732 4c-.77-.833-1.964-.833-2.732 0L3.732 16.5c-.77.833.192 2.5 1.732 2.5z"></path>
+                        </svg>
+                    </div>
+                    <h3 class="text-2xl font-bold text-slate-900 mb-2">< 2%</h3>
+                    <p class="text-slate-600">False Positives</p>
+                </div>
+            </div>
+
+            <!-- Statistical Reports -->
+            <div class="grid grid-cols-1 lg:grid-cols-2 gap-8 mb-16">
+                <div class="bg-white rounded-2xl shadow-sm border border-slate-100 p-8">
+                    <h3 class="text-xl font-bold text-slate-900 mb-6">Threat Detection (2024)</h3>
+                    <div style="height: 300px;"><canvas id="threatChart"></canvas></div>
+                </div>
+
+                <div class="bg-white rounded-2xl shadow-sm border border-slate-100 p-8">
+                    <h3 class="text-xl font-bold text-slate-900 mb-6">Border Activity Monitoring</h3>
+                    <div style="height: 300px;"><canvas id="borderChart"></canvas></div>
+                </div>
+
+                <div class="bg-white rounded-2xl shadow-sm border border-slate-100 p-8">
+                    <h3 class="text-xl font-bold text-slate-900 mb-6">Infrastructure Protection</h3>
+                    <div style="height: 300px;"><canvas id="infraChart"></canvas></div>
+                </div>
+
+                <div class="bg-white rounded-2xl shadow-sm border border-slate-100 p-8">
+                    <h3 class="text-xl font-bold text-slate-900 mb-6">Intelligence Gathering</h3>
+                    <div style="height: 300px;"><canvas id="intelChart"></canvas></div>
+                </div>
+            </div>
+
+            <!-- Detailed Statistics -->
+            <div class="bg-white rounded-2xl shadow-sm border border-slate-100 p-8 mb-16">
+                <h3 class="text-2xl font-bold text-slate-900 mb-8 text-center">2024 Security Report</h3>
+                <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-8">
+                    <div class="text-center">
+                        <h4 class="text-lg font-semibold text-slate-900 mb-2">Threats Detected</h4>
+                        <p class="text-3xl font-bold text-red-600">1,247</p>
+                        <p class="text-sm text-slate-500">+8% from 2023</p>
+                    </div>
+                    <div class="text-center">
+                        <h4 class="text-lg font-semibold text-slate-900 mb-2">Border Crossings Monitored</h4>
+                        <p class="text-3xl font-bold text-blue-600">2.8M</p>
+                        <p class="text-sm text-slate-500">Daily average</p>
+                    </div>
+                    <div class="text-center">
+                        <h4 class="text-lg font-semibold text-slate-900 mb-2">Critical Infrastructure</h4>
+                        <p class="text-3xl font-bold text-green-600">15,847</p>
+                        <p class="text-sm text-slate-500">Sites protected</p>
+                    </div>
+                    <div class="text-center">
+                        <h4 class="text-lg font-semibold text-slate-900 mb-2">Intelligence Reports</h4>
+                        <p class="text-3xl font-bold text-purple-600">8,924</p>
+                        <p class="text-sm text-slate-500">Generated annually</p>
+                    </div>
+                </div>
+            </div>
+
+            <div class="text-center">
+                <a href="eoaas-government.html" class="bg-slate-900 text-white px-8 py-4 rounded-xl font-medium hover:bg-slate-800 transition-all duration-200 shadow-sm hover:shadow-md inline-flex items-center">
+                    <svg class="mr-2 h-5 w-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 19l-7-7 7-7"></path>
+                    </svg>
+                    Back to Government Solutions
+                </a>
+            </div>
+        </div>
+    </section>
+
+    <script>
+        // Threat Detection Chart
+        const threatCtx = document.getElementById('threatChart').getContext('2d');
+        new Chart(threatCtx, {
+            type: 'bar',
+            data: {
+                labels: ['Cyber Attacks', 'Physical Intrusions', 'Suspicious Activity', 'Unauthorized Access'],
+                datasets: [{
+                    label: 'Incidents',
+                    data: [456, 289, 347, 155],
+                    backgroundColor: ['#ef4444', '#f97316', '#f59e0b', '#8b5cf6']
+                }]
+            },
+            options: { responsive: true, maintainAspectRatio: true }
+        });
+
+        // Border Activity Chart
+        const borderCtx = document.getElementById('borderChart').getContext('2d');
+        new Chart(borderCtx, {
+            type: 'line',
+            data: {
+                labels: ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'],
+                datasets: [{
+                    label: 'Daily Crossings (thousands)',
+                    data: [2.4, 2.6, 2.8, 3.1, 2.9, 2.7, 2.8, 3.0, 2.9, 2.8, 2.6, 2.5],
+                    borderColor: '#3b82f6',
+                    backgroundColor: 'rgba(59, 130, 246, 0.1)',
+                    fill: true
+                }]
+            },
+            options: { responsive: true, maintainAspectRatio: true }
+        });
+
+        // Infrastructure Protection Chart
+        const infraCtx = document.getElementById('infraChart').getContext('2d');
+        new Chart(infraCtx, {
+            type: 'doughnut',
+            data: {
+                labels: ['Power Plants', 'Airports', 'Ports', 'Military Bases', 'Government Buildings'],
+                datasets: [{
+                    data: [3247, 2156, 1847, 4892, 3705],
+                    backgroundColor: ['#22c55e', '#3b82f6', '#f59e0b', '#ef4444', '#8b5cf6']
+                }]
+            },
+            options: { responsive: true, maintainAspectRatio: true }
+        });
+
+        // Intelligence Gathering Chart
+        const intelCtx = document.getElementById('intelChart').getContext('2d');
+        new Chart(intelCtx, {
+            type: 'line',
+            data: {
+                labels: ['Q1', 'Q2', 'Q3', 'Q4'],
+                datasets: [{
+                    label: 'Reports Generated',
+                    data: [2156, 2347, 2289, 2132],
+                    borderColor: '#8b5cf6',
+                    backgroundColor: 'rgba(139, 92, 246, 0.1)',
+                    fill: true
+                }]
+            },
+            options: { responsive: true, maintainAspectRatio: true }
+        });
+    </script>
+</body>
+</html>
